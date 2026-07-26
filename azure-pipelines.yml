@@ -4,8 +4,26 @@ trigger:
 pool:
   vmImage: 'ubuntu-latest'
 
+variables:
+  ResourceGroupName: 'webapp' 
+  WEBAPP_NAME: 'pythonapp98600'
+  WEBAPP_PLAN: 'ASP-webapp-a324'
+  REGION: 'Canada Central'  
+
 steps:
-  - script: |
-      docker --version
-      echo "Checking Docker version"
-    displayName: 'Check Docker Version'
+  - task: ArchiveFiles@2
+    inputs:
+      rootFolderOrFile: '$(Build.SourcesDirectory)'
+      includeRootFolder: false
+      archiveType: 'zip'
+      archiveFile: '$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip'
+      replaceExistingArchive: true
+    displayName: 'Archive Files'
+
+   - task: AzureWebApp@1
+     inputs:
+       azureSubscription: 'Azure-DevOps'
+       appType: 'webAppLinux'
+       appName: '$(WEBAPP_NAME)'
+       ConnectedServiceName: 'azurepythonapp'
+       package: '$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip'
