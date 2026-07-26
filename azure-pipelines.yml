@@ -9,7 +9,7 @@ variables:
   WEBAPP_NAME: 'pythonapp98600'
   WEBAPP_PLAN: 'ASP-webapp-a324'
   REGION: 'Canada Central'
-  azureSubscription: '08b7b8d4-af42-4972-9517-11ea256ea068'
+  azureSubscription: 'azurepythonapp'   # Azure DevOps Service Connection Name
 
 steps:
   - task: ArchiveFiles@2
@@ -24,7 +24,6 @@ steps:
   - task: AzureWebApp@1
     displayName: 'Deploy to Azure Web App'
     inputs:
-      ServiceConnection: 'azurepythonapp'
       azureSubscription: '$(azureSubscription)'
       appType: 'webAppLinux'
       appName: '$(WEBAPP_NAME)'
