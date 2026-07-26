@@ -23,7 +23,7 @@ steps:
   - task: AzureWebApp@1
     displayName: 'Deploy to Azure Web App'
     inputs:
-      azureSubscription: 'Azure-DevOps'
+      ServiceConnection: 'azurepythonapp'
       appType: 'webAppLinux'
       appName: '$(WEBAPP_NAME)'
       package: '$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip'
