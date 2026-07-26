@@ -9,3 +9,4 @@ steps:
     - script: |
     docker --version 
     echo "Checking Docker version"
+  displayName: 'Check Docker Version'
