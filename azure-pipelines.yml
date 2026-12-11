@@ -1,4 +1,3 @@
-cat << 'EOF' > azure-pipelines.yml
 trigger:
 - main
 
@@ -21,4 +20,3 @@ steps:
     docker build --platform linux/amd64 -t $(IMAGE_NAME) .
     docker push $(IMAGE_NAME)
   displayName: 'Build and Push Docker Image (linux/amd64)'
-EOF
